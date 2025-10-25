@@ -40,6 +40,15 @@
                 container.innerHTML = html;
                 // update active class on sidebar
                 setActiveSidebar(href);
+                
+                // If mobile offcanvas is open, hide it after navigation
+                try{
+                    var offEl = document.getElementById('mobileSidebar');
+                    if(offEl){
+                        var offIns = bootstrap.Offcanvas.getInstance(offEl) || new bootstrap.Offcanvas(offEl);
+                        offIns.hide();
+                    }
+                }catch(e){}
                 if(addToHistory){
                     history.pushState({ajax: true, href: href}, '', href);
                 }
